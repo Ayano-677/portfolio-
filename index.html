@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manas Kumar — Website Designer & App Builder</title>
+<meta name="description" content="Portfolio of Manas Kumar, Website Designer & App Builder from New Delhi, India. Business websites, Android apps and AI assistants — designed, built and shipped.">
+<style>
+  :root{
+    --bg:#ffffff; --soft:#f6f7f9; --card:#ffffff; --line:#e5e7eb;
+    --ink:#0f172a; --muted:#5b6474; --accent:#4f46e5; --accent2:#2563eb;
+    --radius:18px; --shadow:0 10px 30px rgba(15,23,42,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  a{color:var(--accent2);text-decoration:none;font-weight:600}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+  .brand{font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{color:var(--muted);font-size:.95rem;font-weight:500}
+  .nav-links a:hover{color:var(--ink);text-decoration:none}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,#eef2ff 0%,#ffffff 88%);border-bottom:1px solid var(--line)}
+  .hero-in{display:flex;gap:48px;align-items:center;padding:72px 0 60px;flex-wrap:wrap}
+  .hero-photo img{width:200px;height:242px;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .hero-text{flex:1;min-width:290px}
+  .hero-text .hello{color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;font-size:.8rem}
+  .hero-text h1{font-size:3rem;line-height:1.1;margin:10px 0 6px;font-weight:800;letter-spacing:-.5px}
+  .hero-text h2{font-size:1.35rem;color:var(--accent2);font-weight:600;margin-bottom:16px}
+  .hero-text p{color:var(--muted);max-width:560px;margin-bottom:28px;font-size:1.03rem}
+  .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:600;font-size:.95rem;margin-right:12px;margin-bottom:10px}
+  .btn:hover{text-decoration:none;opacity:.93}
+  .btn-main{background:var(--ink);color:#fff}
+  .btn-ghost{border:1.5px solid #c7ccd6;color:var(--ink);background:#fff}
+  .hero-meta{margin-top:16px;color:var(--muted);font-size:.93rem}
+  .hero-meta b{color:var(--ink)}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding:34px 0 4px}
+  .stat{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+  .stat .num{font-size:1.7rem;font-weight:800;color:var(--ink)}
+  .stat .lbl{color:var(--muted);font-size:.88rem;margin-top:2px}
+
+  /* ---------- sections ---------- */
+  section{padding:60px 0 6px}
+  .sec-title{font-size:1.75rem;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+  .sec-title span{color:var(--accent)}
+  .sec-sub{color:var(--muted);margin-bottom:30px;max-width:660px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--soft);border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-size:.92rem}
+  .chip b{color:var(--accent);font-weight:700}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .card .tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);background:#eef2ff;border-radius:6px;padding:4px 10px;margin-bottom:14px}
+  .card .tag.live{color:#047857;background:#ecfdf5}
+  .card h3{font-size:1.16rem;margin-bottom:8px;font-weight:700}
+  .card p{color:var(--muted);font-size:.94rem;flex:1}
+  .card .links{margin-top:18px;font-size:.92rem}
+
+  .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .svc .card p{flex:none}
+  .svc h3{color:var(--ink)}
+  .svc .no{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:1.5px;margin-bottom:8px}
+
+  /* ---------- contact / footer ---------- */
+  .contact-box{background:var(--ink);border-radius:22px;padding:42px 30px;text-align:center;margin-bottom:8px}
+  .contact-box h3{font-size:1.5rem;margin-bottom:8px;color:#fff}
+  .contact-box p{color:#c3c9d6;margin-bottom:24px}
+  .contact-box .btn-main{background:#fff;color:var(--ink)}
+  .contact-box .btn-ghost{background:transparent;border-color:#4b5568;color:#fff}
+  footer{border-top:1px solid var(--line);margin-top:58px;padding:26px 0 36px;color:var(--muted);font-size:.88rem;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">Manas <span>Kumar</span></div>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#samples">Samples</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <div class="hello">Portfolio</div>
+      <h1>Manas Kumar</h1>
+      <h2>Website Designer &amp; App Builder</h2>
+      <p>I design and build fast, clean websites and Android apps using modern AI-assisted development — taking products from a rough idea to a live, working result.</p>
+      <a class="btn btn-main" href="#projects">View My Projects</a>
+      <a class="btn btn-ghost" href="#contact">Contact Me</a>
+      <div class="hero-meta">Based in <b>New Delhi, India</b> &nbsp;·&nbsp; Available for <b>freelance projects</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="num">10</div><div class="lbl">Projects Built</div></div>
+    <div class="stat"><div class="num">9</div><div class="lbl">Featured Works</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">Products Live Online</div></div>
+    <div class="stat"><div class="num">24×7</div><div class="lbl">AI Bot In Service</div></div>
+  </div>
+
+  <section id="about">
+    <h2 class="sec-title">About <span>Me</span></h2>
+    <p class="sec-sub">I am a freelance website designer and app builder, and a BCA student at IGNOU. My work focuses on practical, finished products: business websites with booking and pricing tools, Android apps, and AI assistants. Every project below is real and built by me — and two of them are live online right now.</p>
+  </section>
+
+  <section id="skills">
+    <h2 class="sec-title">My <span>Skills</span></h2>
+    <p class="sec-sub">A practical mix of design, building and review skills, sharpened on real shipped projects.</p>
+    <div class="chips">
+      <div class="chip"><b>Website</b> Design &amp; Building</div>
+      <div class="chip"><b>Android</b> App Building</div>
+      <div class="chip"><b>AI-Assisted</b> Coding</div>
+      <div class="chip"><b>Landing</b> Pages</div>
+      <div class="chip"><b>UI</b> Review &amp; Polish</div>
+      <div class="chip"><b>App Store</b> Listing (ASO)</div>
+      <div class="chip"><b>Voice Assistant</b> Testing</div>
+      <div class="chip"><b>GitHub</b> &amp; Deployment</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sec-title">Featured <span>Projects</span></h2>
+    <p class="sec-sub">Real products — designed, built and shipped by me.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="tag live">Website · Live</div>
+        <h3>TimberCraft — Carpenter Business Website</h3>
+        <p>A complete business website for a carpentry service: services, photo gallery, an instant price estimator and WhatsApp booking. Live and ready for real customers.</p>
+        <div class="links"><a href="https://ayano-677.github.io/sonumanas.github.io/" target="_blank" rel="noopener">Visit Live Site →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Android App</div>
+        <h3>Miku — Personal AI Assistant</h3>
+        <p>My flagship Android app: an AI assistant with voice conversation, chat, study tools (flashcards, notes scanner, Pomodoro), reminders, an offline brain and a laptop-connected mode.</p>
+        <div class="links"><a href="https://github.com/Ayano-677" target="_blank" rel="noopener">On GitHub →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Android App</div>
+        <h3>D-Eye — Game Booster</h3>
+        <p>An Android game booster that frees resources for the game you play, with a floating in-game toolbox, live FPS and network stats, and a stats widget.</p>
+        <div class="links"><a href="https://github.com/Ayano-677" target="_blank" rel="noopener">On GitHub →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag live">Web App · Live</div>
+        <h3>NEXUS Mobile — AI Chat Web App</h3>
+        <p>A mobile-first AI chat web app with notes, saved history and dark/light themes. Open source and live on GitHub.</p>
+        <div class="links"><a href="https://github.com/SonuManas/nexus-mobile" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Web Platform</div>
+        <h3>office-ai — Multi-Agent Office Platform</h3>
+        <p>A FastAPI + Next.js platform with a master agent and eight specialised agents for office work. Open source on GitHub.</p>
+        <div class="links"><a href="https://github.com/Ayano-677/office-ai" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag live">AI Bot · Live</div>
+        <h3>Ayano — Telegram Auto-Reply Assistant</h3>
+        <p>An AI assistant bot on Telegram that replies in the sender's own language, keeps per-chat context and safely defers sensitive topics to me.</p>
+        <div class="links"><a href="https://github.com/Ayano-677" target="_blank" rel="noopener">On GitHub →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="samples">
+    <h2 class="sec-title">Store <span>Samples</span></h2>
+    <p class="sec-sub">Click any sample to open the live demo — a working website or app-style demo, not just a screenshot.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="tag live">Website · Live Demo</div>
+        <h3>StyleHub — Clothing Store Website</h3>
+        <p>A clean clothing shop website: product catalogue with prices and sizes, category filters, wishlist, working cart and WhatsApp ordering.</p>
+        <div class="links"><a href="https://muse.ai/s/clothing-store-website-xma6xkxwppuexvw/5HmgtdUxeTiVLnlTsvHB1wcGVD6extSzXZUH7N0yk5E" target="_blank" rel="noopener">View Live Demo →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag live">App Demo · Live</div>
+        <h3>General Store — Shopping App Demo</h3>
+        <p>A mobile-app-style demo for a general store: categories, product browsing, working cart with quantity steppers, checkout and WhatsApp ordering.</p>
+        <div class="links"><a href="https://muse.ai/s/store-app-demo-xjx06xkxwqxzc0xx5/MVGcTTuJa209xundW1j1jTPNEjUDGooXA2F-0f-QVyU" target="_blank" rel="noopener">View Live Demo →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag live">Website + App · Live Demo</div>
+        <h3>Sharma Kirana Store — Kirana Shop Demo</h3>
+        <p>A kirana shop demo with 16 grocery products, search and filters, free-delivery progress in the cart, checkout and WhatsApp ordering — as a website and a phone-app demo.</p>
+        <div class="links"><a href="https://muse.ai/s/kirana-store-demo-rx06xkxwqxjnhaxb/1n-CO4umcZMYCYzyxi8rzwQDckyNl1MUJZXpT5ecLl4" target="_blank" rel="noopener">View Live Demo →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="sec-title">What I Can <span>Build For You</span></h2>
+    <p class="sec-sub">Fixed-scope services for businesses, creators and startups. Share your requirement and I will send a clear quote before any work starts.</p>
+    <div class="svc">
+      <div class="card"><div class="no">01</div><h3>Business Websites</h3><p>Complete websites with services, gallery, pricing and WhatsApp or form-based booking — like the TimberCraft site above.</p></div>
+      <div class="card"><div class="no">02</div><h3>Landing Pages</h3><p>One-page sites for a product, event or campaign that load fast and look premium on mobile.</p></div>
+      <div class="card"><div class="no">03</div><h3>Android Apps</h3><p>Working Android apps built and tested on real devices, delivered as installable APKs.</p></div>
+      <div class="card"><div class="no">04</div><h3>Review &amp; Polish</h3><p>UI review, app-store listing (ASO) improvement and voice-assistant testing for existing products.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec-title">Get In <span>Touch</span></h2>
+    <p class="sec-sub">Have a website or app in mind? Send me the details — what it should do, and any example you like.</p>
+    <div class="contact-box">
+      <h3>Let's build something real</h3>
+      <p>Email is the fastest way to reach me. I reply with a plan and a quote — no obligation.</p>
+      <a class="btn btn-main" href="mailto:manashsharma677@gmail.com">manashsharma677@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/Ayano-677" target="_blank" rel="noopener">GitHub: Ayano-677</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Manas Kumar · Website Designer &amp; App Builder · New Delhi, India</div>
+</footer>
+
+</body>
+</html>
